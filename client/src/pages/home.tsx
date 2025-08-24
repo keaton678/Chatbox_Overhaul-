@@ -191,6 +191,11 @@ export default function Home() {
       id: "memory",
       label: "Memory Builder",
       short: "Cloze + application card + 5–7 word mnemonic."
+    },
+    {
+      id: "pimp-mode",
+      label: "Pimp Mode",
+      short: "Free-response questions to test deep understanding."
     }
   ];
 
@@ -629,9 +634,14 @@ export default function Home() {
               <p className="text-sm text-gray-600">Separates commonly confused diagnoses or mechanisms with a compact contrast table. Includes one micro‑quiz to reinforce distinctions.</p>
             </div>
             
-            <div>
+            <div className="border-b pb-3">
               <h3 className="font-semibold text-gray-900 mb-1">Memory Builder</h3>
               <p className="text-sm text-gray-600">Turns a miss into durable recall aids: a cloze card, an application card, and a sticky mnemonic, with suggested spaced‑repetition intervals.</p>
+            </div>
+            
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">Pimp Mode</h3>
+              <p className="text-sm text-gray-600">Free-response questions that progressively challenge your understanding. No multiple choice - just you and your knowledge, tested like real rounds.</p>
             </div>
           </div>
         </DialogContent>
