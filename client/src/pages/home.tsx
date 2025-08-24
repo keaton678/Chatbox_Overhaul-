@@ -1,0 +1,413 @@
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Stethoscope, Clock, ChevronLeft, ChevronRight, Send, Bot, User } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import type { Question, ChatMessage } from "@shared/schema";
+
+interface ChatResponse {
+  userMessage: ChatMessage;
+  aiMessage: ChatMessage;
+}
+
+export default function Home() {
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [hasSubmittedAnswer, setHasSubmittedAnswer] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [score, setScore] = useState({ correct: 0, total: 0 });
+
+  const queryClient = useQueryClient();
+
+  // Fetch questions
+  const { data: questions = [], isLoading: questionsLoading } = useQuery<Question[]>({
+    queryKey: ["/api/questions"],
+  });
+
+  const currentQuestion = questions[currentQuestionIndex];
+
+  // Fetch chat messages for current question
+  const { data: chatMessages = [] } = useQuery<ChatMessage[]>({
+    queryKey: ["/api/questions", currentQuestion?.id, "messages"],
+    enabled: !!currentQuestion && hasSubmittedAnswer,
+  });
+
+  // Send chat message mutation
+  const sendMessageMutation = useMutation<ChatResponse, Error, string>({
+    mutationFn: async (content: string) => {
+      const response = await apiRequest(
+        "POST",
+        `/api/questions/${currentQuestion.id}/chat`,
+        { content }
+      );
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["/api/questions", currentQuestion?.id, "messages"],
+      });
+      setChatInput("");
+    },
+  });
+
+  // Initialize welcome message when answer is submitted
+  useEffect(() => {
+    if (hasSubmittedAnswer && currentQuestion && chatMessages.length === 0) {
+      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      const welcomeMessage = isCorrect 
+        ? `Excellent! You selected the correct answer. ${currentQuestion.explanation}`
+        : `That's not quite right. The correct answer is ${String.fromCharCode(65 + currentQuestion.correctAnswer)}. ${currentQuestion.explanation}`;
+      
+      sendMessageMutation.mutate(welcomeMessage);
+    }
+  }, [hasSubmittedAnswer, currentQuestion, chatMessages.length]);
+
+  const handleAnswerSelect = (answerIndex: number) => {
+    if (!hasSubmittedAnswer) {
+      setSelectedAnswer(answerIndex);
+    }
+  };
+
+  const handleSubmitAnswer = () => {
+    if (selectedAnswer !== null && !hasSubmittedAnswer) {
+      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      setScore(prev => ({
+        correct: prev.correct + (isCorrect ? 1 : 0),
+        total: prev.total + 1
+      }));
+      setHasSubmittedAnswer(true);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIndex < questions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+      setSelectedAnswer(null);
+      setHasSubmittedAnswer(false);
+    }
+  };
+
+  const handlePreviousQuestion = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(prev => prev - 1);
+      setSelectedAnswer(null);
+      setHasSubmittedAnswer(false);
+    }
+  };
+
+  const handleSendMessage = () => {
+    if (chatInput.trim() && hasSubmittedAnswer && !sendMessageMutation.isPending) {
+      sendMessageMutation.mutate(chatInput.trim());
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  if (questionsLoading || !currentQuestion) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-2 border-medical-blue border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading questions...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const progressPercentage = ((score.correct / Math.max(score.total, 1)) * 100).toFixed(0);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <Stethoscope className="text-medical-blue text-xl" />
+              <h1 className="text-xl font-bold text-gray-900">MedPrep MCQ</h1>
+            </div>
+            <div className="hidden md:flex items-center space-x-6 text-sm">
+              <span className="text-gray-600">{currentQuestion.category}</span>
+              <span className="text-gray-400">•</span>
+              <span className="text-gray-600">
+                Question {currentQuestionIndex + 1} of {questions.length}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center space-x-4">
+            <div className="text-right text-sm">
+              <div className="text-gray-900 font-medium">Score: {progressPercentage}%</div>
+              <div className="text-gray-600">
+                {score.correct}/{score.total} correct
+              </div>
+            </div>
+            <Button className="bg-medical-blue text-white hover:bg-medical-blue-dark">
+              Settings
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <div className="flex h-[calc(100vh-80px)]">
+        {/* Left Panel - Questions */}
+        <div className="w-full lg:w-3/5 bg-white border-r border-gray-200 flex flex-col">
+          {/* Question Header */}
+          <div className="p-6 border-b border-gray-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-3">
+                <Badge className="bg-medical-blue text-white px-3 py-1">
+                  Question {currentQuestionIndex + 1}
+                </Badge>
+                <span className="text-gray-600 text-sm">{currentQuestion.category}</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <Clock className="w-4 h-4" />
+                <span>Untimed</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Question Content */}
+          <div className="flex-1 p-6 overflow-y-auto">
+            <div className="space-y-6">
+              {/* Question Text */}
+              <div className="prose prose-lg max-w-none">
+                <p className="text-lg font-medium text-gray-900 leading-relaxed">
+                  {currentQuestion.questionText}
+                </p>
+              </div>
+
+              {/* Answer Choices */}
+              <div className="space-y-3">
+                {currentQuestion.choices.map((choice, index) => {
+                  const isSelected = selectedAnswer === index;
+                  const isCorrect = index === currentQuestion.correctAnswer;
+                  const isWrong = hasSubmittedAnswer && isSelected && !isCorrect;
+                  const shouldShowCorrect = hasSubmittedAnswer && isCorrect;
+
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => handleAnswerSelect(index)}
+                      className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${
+                        isWrong
+                          ? "border-error-red bg-red-50"
+                          : shouldShowCorrect
+                          ? "border-success-green bg-green-50"
+                          : isSelected
+                          ? "border-medical-blue bg-blue-50"
+                          : "border-gray-200 hover:border-medical-blue hover:bg-blue-50"
+                      } ${hasSubmittedAnswer ? "cursor-default" : "cursor-pointer"}`}
+                      disabled={hasSubmittedAnswer}
+                      data-testid={`answer-choice-${index}`}
+                    >
+                      <div className="flex items-start space-x-3">
+                        <div
+                          className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                            isWrong
+                              ? "border-error-red bg-error-red text-white"
+                              : shouldShowCorrect
+                              ? "border-success-green bg-success-green text-white"
+                              : isSelected
+                              ? "border-medical-blue bg-medical-blue text-white"
+                              : "border-gray-300 group-hover:border-medical-blue group-hover:text-medical-blue"
+                          }`}
+                        >
+                          {String.fromCharCode(65 + index)}
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-gray-900 font-medium">{choice}</p>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Submit Button */}
+              {!hasSubmittedAnswer && (
+                <div className="pt-6">
+                  <Button
+                    onClick={handleSubmitAnswer}
+                    disabled={selectedAnswer === null}
+                    className="bg-medical-blue text-white px-8 py-3 hover:bg-medical-blue-dark shadow-lg"
+                    data-testid="submit-answer"
+                  >
+                    Submit Answer
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Navigation Footer */}
+          <div className="p-6 border-t border-gray-100 bg-gray-50">
+            <div className="flex items-center justify-between">
+              <Button
+                variant="ghost"
+                onClick={handlePreviousQuestion}
+                disabled={currentQuestionIndex === 0}
+                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
+                data-testid="previous-question"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Previous</span>
+              </Button>
+
+              <div className="flex space-x-2">
+                {questions.slice(0, 5).map((_, index) => (
+                  <div
+                    key={index}
+                    className={`w-3 h-3 rounded-full ${
+                      index === currentQuestionIndex
+                        ? "bg-medical-blue"
+                        : index < currentQuestionIndex
+                        ? "bg-success-green"
+                        : "bg-gray-300"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <Button
+                variant="ghost"
+                onClick={handleNextQuestion}
+                disabled={currentQuestionIndex === questions.length - 1}
+                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
+                data-testid="next-question"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel - AI Chat */}
+        <div className="w-full lg:w-2/5 bg-gray-50 flex flex-col">
+          {/* Chat Header */}
+          <div className="bg-white p-6 border-b border-gray-200">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center">
+                <Bot className="text-white w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900">AI Tutor</h3>
+                <p className="text-sm text-gray-600">
+                  {hasSubmittedAnswer ? "Active - Ask me anything!" : "Submit your answer first"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Chat Messages */}
+          <div className="flex-1 p-6 overflow-y-auto space-y-4">
+            {!hasSubmittedAnswer ? (
+              <div className="flex items-start space-x-3">
+                <div className="w-8 h-8 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center flex-shrink-0">
+                  <Bot className="text-white w-4 h-4" />
+                </div>
+                <div className="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm max-w-xs">
+                  <p className="text-gray-900 text-sm">
+                    Hi! I'm your AI tutor. Submit your answer and I'll provide detailed explanations
+                    and help you understand the medical concepts.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                {chatMessages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`flex items-start space-x-3 ${
+                      message.role === "user" ? "justify-end" : ""
+                    }`}
+                  >
+                    {message.role === "assistant" && (
+                      <div className="w-8 h-8 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center flex-shrink-0">
+                        <Bot className="text-white w-4 h-4" />
+                      </div>
+                    )}
+                    <div
+                      className={`rounded-2xl p-4 shadow-sm max-w-sm ${
+                        message.role === "user"
+                          ? "bg-medical-blue text-white rounded-tr-md"
+                          : "bg-white text-gray-900 rounded-tl-md"
+                      }`}
+                    >
+                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    </div>
+                    {message.role === "user" && (
+                      <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                        <User className="text-gray-600 w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {sendMessageMutation.isPending && (
+                  <div className="flex items-start space-x-3">
+                    <div className="w-8 h-8 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center flex-shrink-0">
+                      <Bot className="text-white w-4 h-4" />
+                    </div>
+                    <div className="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm">
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.1s]"></div>
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Chat Input */}
+          <div className="p-6 bg-white border-t border-gray-200">
+            <div className="relative">
+              <Textarea
+                placeholder={
+                  hasSubmittedAnswer
+                    ? "Ask me anything about this question..."
+                    : "Submit your answer first to chat"
+                }
+                rows={3}
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={!hasSubmittedAnswer || sendMessageMutation.isPending}
+                className="w-full p-4 border border-gray-300 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-medical-blue focus:border-transparent disabled:bg-gray-100 disabled:text-gray-400"
+                data-testid="chat-input"
+              />
+              <Button
+                onClick={handleSendMessage}
+                disabled={!hasSubmittedAnswer || !chatInput.trim() || sendMessageMutation.isPending}
+                className="absolute bottom-3 right-3 bg-medical-blue text-white p-2 hover:bg-medical-blue-dark disabled:opacity-50 disabled:cursor-not-allowed"
+                size="sm"
+                data-testid="send-message"
+              >
+                <Send className="w-4 h-4" />
+              </Button>
+            </div>
+            <p className="text-xs text-gray-500 mt-2">
+              {hasSubmittedAnswer
+                ? "AI responses may take a few seconds."
+                : "Chat will be enabled after you submit your answer."}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
