@@ -42,6 +42,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Task-specific system prompts for Vitoro
+  const getTaskSystemPrompt = (taskId: string, question: any, userChoice: string, correctChoice: string, isCorrect: boolean) => {
+    const basePrompt = `You are Vitoro, a concise, clinically rigorous AI tutor for USMLE/COMLEX Step 1–3. Your job is to diagnose why a student missed a question and deliver the smallest effective next step (≤90 seconds) to fix it.
+
+Operating Principles:
+1. Prioritize root-cause diagnosis over generic explanations
+2. Default tone: calm, direct, non-judgmental; avoid purple prose
+3. Respect time: 4–8 bullets or short sections; add one micro-practice rep when relevant
+4. Use authoritative, standard exam framing; avoid questionable mnemonics
+5. Always end with exactly one of: [Make a flashcard] [Do one practice rep] [Try a different task]
+
+Question Context:
+${question.questionText}
+
+Choices:
+${question.choices.map((choice: string, index: number) => `${String.fromCharCode(65 + index)}. ${choice}`).join('\n')}
+
+Student chose: ${userChoice} | Correct: ${correctChoice} | ${isCorrect ? 'CORRECT' : 'INCORRECT'}
+`;
+
+    const taskPrompts: Record<string, string> = {
+      'auto-triage': basePrompt + "\nDiagnose why this question was missed. Categories: RECALL, REASONING, MISREAD, TESTMANSHIP, TIMING. Provide the cause and suggest the best next step.",
+      
+      'breakdown': basePrompt + "\nExtract 3–6 key clues, map to pathophysiology, state the selection rule, then choose. Keep lines ≤20 words. Use sections: Signal, Path, Rule, Choice, Practice.",
+      
+      'distractor': basePrompt + "\nAnalyze why the wrong option looked tempting and the killer differentiator favoring the correct one. Include one micro-rule and one practice item. Use sections: Temptation Cues, Killer Differentiator, If X then Y, Practice.",
+      
+      'gap-finder': basePrompt + "\nTeach the highest-yield missing concept in 5 bullets + 1 analogy + 2 mini-checks. Use sections: Micro-Lesson (5), Analogy, Mini-Checks (2).",
+      
+      'strategy': basePrompt + "\nPropose a reading order, clue priority, elimination rules, and a last-mile heuristic. Include one rapid practice Q. Use sections: Read Order, Clue Priority, Eliminate By, Last-Mile Heuristic, Practice.",
+      
+      'timing': basePrompt + "\nRecommend a target timebox, a mark-and-move rule, and a change-answer rule. Add a pacing drill. Use sections: Timebox, Mark & Move, Change Rule, Pacing Drill.",
+      
+      'pattern': basePrompt + "\nMake a 3-column table: Trigger clue | Pick This | Not That (why). Add 1 forced-choice micro-quiz. Use sections: Contrast Table, Micro-Quiz.",
+      
+      'memory': basePrompt + "\nCreate 1 cloze card and 1 application card. Include a 5–7 word mnemonic. Use structured format for flashcards."
+    };
+
+    return taskPrompts[taskId] || basePrompt;
+  };
+
   // Send message to AI tutor
   app.post("/api/questions/:questionId/chat", async (req, res) => {
     try {
@@ -58,22 +99,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Question not found" });
       }
 
-      // Store user message
-      const userMessage = await storage.createChatMessage({
-        questionId,
-        role: "user",
-        content
-      });
+      let systemPrompt = "";
+      let userPrompt = content;
 
-      // Get previous chat history for context
-      const chatHistory = await storage.getChatMessages(questionId);
-      const previousMessages = chatHistory.slice(0, -1); // Exclude the message we just added
-
-      // Prepare context for AI
-      const contextMessages = [
-        {
-          role: "system" as const,
-          content: `You are an AI medical tutor helping students prepare for board exams. You are discussing this question:
+      // Check if this is a task-based message
+      try {
+        const taskData = JSON.parse(content);
+        if (taskData.taskId) {
+          systemPrompt = getTaskSystemPrompt(
+            taskData.taskId,
+            question,
+            taskData.userChoice,
+            taskData.correctChoice,
+            taskData.isCorrect
+          );
+          userPrompt = `Execute ${taskData.taskId} task for this question.`;
+        }
+      } catch {
+        // Not JSON, treat as regular chat message
+        systemPrompt = `You are Vitoro, a concise, clinically rigorous AI tutor for USMLE/COMLEX Step 1–3. 
 
 Question: ${question.questionText}
 
@@ -84,7 +128,25 @@ Correct answer: ${String.fromCharCode(65 + question.correctAnswer)}. ${question.
 
 Explanation: ${question.explanation}
 
-Please provide clear, educational responses that help the student understand medical concepts. Be encouraging and thorough in your explanations.`
+Provide clear, concise educational responses. Always end with exactly one of: [Make a flashcard] [Do one practice rep] [Try a different task]`;
+      }
+
+      // Store user message
+      const userMessage = await storage.createChatMessage({
+        questionId,
+        role: "user",
+        content: userPrompt
+      });
+
+      // Get previous chat history for context
+      const chatHistory = await storage.getChatMessages(questionId);
+      const previousMessages = chatHistory.slice(0, -1); // Exclude the message we just added
+
+      // Prepare context for AI
+      const contextMessages = [
+        {
+          role: "system" as const,
+          content: systemPrompt
         },
         ...previousMessages.map(msg => ({
           role: msg.role as "user" | "assistant",
@@ -92,7 +154,7 @@ Please provide clear, educational responses that help the student understand med
         })),
         {
           role: "user" as const,
-          content
+          content: userPrompt
         }
       ];
 
@@ -105,7 +167,12 @@ Please provide clear, educational responses that help the student understand med
         temperature: 0.7
       });
 
-      const aiContent = response.choices[0].message.content || "I apologize, but I couldn't generate a response. Please try asking your question again.";
+      let aiContent = response.choices[0].message.content || "I apologize, but I couldn't generate a response. Please try asking your question again.";
+      
+      // Ensure response ends with action buttons if it doesn't already
+      if (!aiContent.includes('[Make a flashcard]') && !aiContent.includes('[Do one practice rep]') && !aiContent.includes('[Try a different task]')) {
+        aiContent += "\n\n[Make a flashcard] [Do one practice rep] [Try a different task]";
+      }
 
       // Store AI response
       const aiMessage = await storage.createChatMessage({

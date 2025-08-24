@@ -98,17 +98,67 @@ export default function Home() {
   };
 
   const tutorTasks = [
-    "Explain the reasoning behind the correct answer",
-    "Help me understand why other options are wrong",
-    "Provide additional context about this topic",
-    "Give me related practice questions",
-    "Explain the clinical significance"
+    {
+      id: "auto-triage",
+      label: "Auto‑Triage (Not sure where to start?)",
+      short: "Figure out why you missed it, then route to the best tool."
+    },
+    {
+      id: "breakdown", 
+      label: "Break It Down (step‑by‑step)",
+      short: "Extract clues → map mechanism → pick answer."
+    },
+    {
+      id: "distractor",
+      label: "Distractor Dissection", 
+      short: "Why your wrong option looked right—and how to avoid it."
+    },
+    {
+      id: "gap-finder",
+      label: "Concept Gap Finder",
+      short: "Identify and patch the single biggest concept gap."
+    },
+    {
+      id: "strategy",
+      label: "Question Strategy Coach",
+      short: "Read order, clue weighting, elimination rules, last‑mile heuristic."
+    },
+    {
+      id: "timing",
+      label: "Timing & Confidence Calibrator", 
+      short: "Timebox, when to mark & move, when to change answers."
+    },
+    {
+      id: "pattern",
+      label: "Pattern Splitter",
+      short: "Separate look‑alikes with a compact contrast table."
+    },
+    {
+      id: "memory",
+      label: "Memory Builder",
+      short: "Cloze + application card + 5–7 word mnemonic."
+    }
   ];
 
-  const handleTutorTaskSelect = (task: string) => {
+  const handleTutorTaskSelect = (taskId: string) => {
     setShowTutorTasks(false);
     if (!sendMessageMutation.isPending) {
-      sendMessageMutation.mutate(task);
+      // Create a message that includes the task ID and context
+      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      const userChoice = String.fromCharCode(65 + (selectedAnswer || 0));
+      const correctChoice = String.fromCharCode(65 + currentQuestion.correctAnswer);
+      
+      const taskMessage = {
+        taskId,
+        userChoice,
+        correctChoice,
+        isCorrect,
+        questionText: currentQuestion.questionText,
+        choices: currentQuestion.choices,
+        explanation: currentQuestion.explanation
+      };
+      
+      sendMessageMutation.mutate(JSON.stringify(taskMessage));
     }
   };
 
@@ -352,12 +402,13 @@ export default function Home() {
                       <div className="space-y-2">
                         {tutorTasks.map((task, index) => (
                           <button
-                            key={index}
-                            onClick={() => handleTutorTaskSelect(task)}
+                            key={task.id}
+                            onClick={() => handleTutorTaskSelect(task.id)}
                             className="w-full text-left p-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg text-sm text-gray-800 transition-colors duration-200"
-                            data-testid={`tutor-task-${index}`}
+                            data-testid={`tutor-task-${task.id}`}
                           >
-                            {task}
+                            <div className="font-medium text-gray-900 mb-1">{task.label}</div>
+                            <div className="text-xs text-gray-600">{task.short}</div>
                           </button>
                         ))}
                       </div>
