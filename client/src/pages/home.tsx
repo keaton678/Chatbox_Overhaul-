@@ -69,6 +69,14 @@ export default function Home() {
       setShowTutorTasks(true);
     }
   }, [hasSubmittedAnswer, currentQuestion]);
+  
+  // Clear chat messages when question changes (but not when submitting answer)
+  useEffect(() => {
+    if (currentQuestion && !hasSubmittedAnswer) {
+      // Clear any existing messages for this question when it loads fresh
+      queryClient.setQueryData(["/api/questions", currentQuestion.id, "messages"], []);
+    }
+  }, [currentQuestion?.id]);
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (!hasSubmittedAnswer) {
@@ -89,6 +97,10 @@ export default function Home() {
 
   const handleNextQuestion = () => {
     if (currentQuestionIndex < questions.length - 1) {
+      // Clear chat messages for this question when navigating away
+      if (currentQuestion) {
+        queryClient.setQueryData(["/api/questions", currentQuestion.id, "messages"], []);
+      }
       setCurrentQuestionIndex(prev => prev + 1);
       setSelectedAnswer(null);
       setHasSubmittedAnswer(false);
@@ -98,6 +110,10 @@ export default function Home() {
 
   const handlePreviousQuestion = () => {
     if (currentQuestionIndex > 0) {
+      // Clear chat messages for this question when navigating away
+      if (currentQuestion) {
+        queryClient.setQueryData(["/api/questions", currentQuestion.id, "messages"], []);
+      }
       setCurrentQuestionIndex(prev => prev - 1);
       setSelectedAnswer(null);
       setHasSubmittedAnswer(false);
