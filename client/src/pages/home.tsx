@@ -20,6 +20,7 @@ export default function Home() {
   const [hasSubmittedAnswer, setHasSubmittedAnswer] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [score, setScore] = useState({ correct: 0, total: 0 });
+  const [showTutorTasks, setShowTutorTasks] = useState(true);
 
   const queryClient = useQueryClient();
 
@@ -54,17 +55,12 @@ export default function Home() {
     },
   });
 
-  // Initialize welcome message when answer is submitted
+  // Reset tutor tasks when answer is submitted  
   useEffect(() => {
-    if (hasSubmittedAnswer && currentQuestion && chatMessages.length === 0) {
-      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-      const welcomeMessage = isCorrect 
-        ? `Excellent! You selected the correct answer. ${currentQuestion.explanation}`
-        : `That's not quite right. The correct answer is ${String.fromCharCode(65 + currentQuestion.correctAnswer)}. ${currentQuestion.explanation}`;
-      
-      sendMessageMutation.mutate(welcomeMessage);
+    if (hasSubmittedAnswer && currentQuestion) {
+      setShowTutorTasks(true);
     }
-  }, [hasSubmittedAnswer, currentQuestion, chatMessages.length]);
+  }, [hasSubmittedAnswer, currentQuestion]);
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (!hasSubmittedAnswer) {
@@ -88,6 +84,7 @@ export default function Home() {
       setCurrentQuestionIndex(prev => prev + 1);
       setSelectedAnswer(null);
       setHasSubmittedAnswer(false);
+      setShowTutorTasks(true);
     }
   };
 
@@ -96,6 +93,22 @@ export default function Home() {
       setCurrentQuestionIndex(prev => prev - 1);
       setSelectedAnswer(null);
       setHasSubmittedAnswer(false);
+      setShowTutorTasks(true);
+    }
+  };
+
+  const tutorTasks = [
+    "Explain the reasoning behind the correct answer",
+    "Help me understand why other options are wrong",
+    "Provide additional context about this topic",
+    "Give me related practice questions",
+    "Explain the clinical significance"
+  ];
+
+  const handleTutorTaskSelect = (task: string) => {
+    setShowTutorTasks(false);
+    if (!sendMessageMutation.isPending) {
+      sendMessageMutation.mutate(task);
     }
   };
 
@@ -326,6 +339,33 @@ export default function Home() {
               </div>
             ) : (
               <>
+                {/* Show tutor task buttons initially */}
+                {showTutorTasks && chatMessages.length === 0 && (
+                  <div className="flex items-start space-x-3">
+                    <div className="w-8 h-8 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center flex-shrink-0">
+                      <Bot className="text-white w-4 h-4" />
+                    </div>
+                    <div className="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm max-w-md">
+                      <p className="text-gray-900 text-sm mb-4">
+                        Great! Now I can help you learn. Choose what you'd like me to focus on:
+                      </p>
+                      <div className="space-y-2">
+                        {tutorTasks.map((task, index) => (
+                          <button
+                            key={index}
+                            onClick={() => handleTutorTaskSelect(task)}
+                            className="w-full text-left p-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg text-sm text-gray-800 transition-colors duration-200"
+                            data-testid={`tutor-task-${index}`}
+                          >
+                            {task}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Regular chat messages */}
                 {chatMessages.map((message) => (
                   <div
                     key={message.id}
