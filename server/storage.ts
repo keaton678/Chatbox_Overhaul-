@@ -1,5 +1,7 @@
 import { type User, type InsertUser, type Question, type InsertQuestion, type ChatMessage, type InsertChatMessage } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { readFileSync, readdirSync } from "fs";
+import path from "path";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -24,12 +26,27 @@ export class MemStorage implements IStorage {
     this.users = new Map();
     this.questions = new Map();
     this.chatMessages = new Map();
-    this.seedQuestions();
+    this.loadQuestionsFromFiles();
   }
 
-  private seedQuestions() {
-    const sampleQuestions: InsertQuestion[] = [
-      {
+  private loadQuestionsFromFiles() {
+    try {
+      const questionsDir = path.join(process.cwd(), 'data', 'questions');
+      const files = readdirSync(questionsDir).filter(file => file.endsWith('.json'));
+      
+      files.forEach(file => {
+        const filePath = path.join(questionsDir, file);
+        const fileContent = readFileSync(filePath, 'utf-8');
+        const questions: InsertQuestion[] = JSON.parse(fileContent);
+        
+        questions.forEach(question => {
+          this.createQuestion(question);
+        });
+      });
+    } catch (error) {
+      console.log('No question files found, using fallback questions');
+      // Fallback to a single question if files don't exist
+      this.createQuestion({
         category: "Internal Medicine",
         questionText: "A 45-year-old male presents to the emergency department with severe chest pain that began 2 hours ago. The pain is described as crushing, substernal, and radiating to the left arm. He has a history of hypertension and diabetes mellitus. His vital signs show blood pressure 160/90 mmHg, heart rate 110 bpm, and oxygen saturation 95% on room air. What is the most appropriate next step in management?",
         choices: [
@@ -41,25 +58,8 @@ export class MemStorage implements IStorage {
         correctAnswer: 0,
         explanation: "In a patient presenting with chest pain and risk factors for coronary artery disease, the immediate priority is to rule out acute myocardial infarction. A 12-lead ECG can quickly identify ST-elevation myocardial infarction (STEMI), and cardiac troponins will help confirm myocardial injury. Time is critical in acute MI management.",
         difficulty: "Intermediate"
-      },
-      {
-        category: "Internal Medicine",
-        questionText: "A 32-year-old female presents with fatigue, weight gain, and cold intolerance over the past 6 months. Physical examination reveals bradycardia, dry skin, and delayed deep tendon reflexes. Laboratory studies show TSH 45 mU/L (normal 0.4-4.0) and free T4 0.3 ng/dL (normal 0.8-1.8). What is the most appropriate initial treatment?",
-        choices: [
-          "Levothyroxine 25 mcg daily",
-          "Levothyroxine 100 mcg daily",
-          "Liothyronine 25 mcg daily",
-          "Propylthiouracil 100 mg three times daily"
-        ],
-        correctAnswer: 0,
-        explanation: "This patient has primary hypothyroidism based on elevated TSH and low free T4. Treatment should begin with a low dose of levothyroxine (25-50 mcg daily) in most patients, especially those who are young and healthy, to avoid precipitating cardiac arrhythmias or angina.",
-        difficulty: "Basic"
-      }
-    ];
-
-    sampleQuestions.forEach(question => {
-      this.createQuestion(question);
-    });
+      });
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {

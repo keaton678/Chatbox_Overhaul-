@@ -1,0 +1,28 @@
+[
+  {
+    "category": "Neurology",
+    "questionText": "A 65-year-old right-handed woman presents with sudden onset of left-sided weakness and difficulty speaking. She can understand questions but has trouble finding words and her speech is slow and effortful. Where is the most likely location of her stroke?",
+    "choices": [
+      "Left frontal lobe (Broca's area)",
+      "Left temporal lobe (Wernicke's area)", 
+      "Right frontal lobe",
+      "Brainstem"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient presents with Broca's aphasia (expressive aphasia) characterized by impaired speech production with preserved comprehension. This is typically caused by a lesion in Broca's area in the dominant (usually left) frontal lobe.",
+    "difficulty": "Basic"
+  },
+  {
+    "category": "Neurology",
+    "questionText": "A 35-year-old woman presents with episodes of severe, unilateral headache accompanied by nausea, vomiting, and sensitivity to light. The headaches last 4-72 hours and are preceded by visual disturbances including flashing lights. What is the most appropriate acute treatment?",
+    "choices": [
+      "Sumatriptan",
+      "Acetaminophen",
+      "Prednisone", 
+      "Ergotamine"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has migraine with aura. Sumatriptan, a selective serotonin receptor agonist (triptan), is first-line acute treatment for moderate to severe migraine attacks. It is most effective when taken early in the attack.",
+    "difficulty": "Basic"
+  }
+]

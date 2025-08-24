@@ -1,0 +1,41 @@
+[
+  {
+    "category": "Internal Medicine",
+    "questionText": "A 45-year-old male presents to the emergency department with severe chest pain that began 2 hours ago. The pain is described as crushing, substernal, and radiating to the left arm. He has a history of hypertension and diabetes mellitus. His vital signs show blood pressure 160/90 mmHg, heart rate 110 bpm, and oxygen saturation 95% on room air. What is the most appropriate next step in management?",
+    "choices": [
+      "Order an immediate 12-lead ECG and obtain cardiac troponins",
+      "Administer sublingual nitroglycerin and reassess",
+      "Start oxygen therapy and obtain chest X-ray",
+      "Schedule an urgent stress test and echocardiogram"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In a patient presenting with chest pain and risk factors for coronary artery disease, the immediate priority is to rule out acute myocardial infarction. A 12-lead ECG can quickly identify ST-elevation myocardial infarction (STEMI), and cardiac troponins will help confirm myocardial injury. Time is critical in acute MI management.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "category": "Internal Medicine",
+    "questionText": "A 32-year-old female presents with fatigue, weight gain, and cold intolerance over the past 6 months. Physical examination reveals bradycardia, dry skin, and delayed deep tendon reflexes. Laboratory studies show TSH 45 mU/L (normal 0.4-4.0) and free T4 0.3 ng/dL (normal 0.8-1.8). What is the most appropriate initial treatment?",
+    "choices": [
+      "Levothyroxine 25 mcg daily",
+      "Levothyroxine 100 mcg daily",
+      "Liothyronine 25 mcg daily",
+      "Propylthiouracil 100 mg three times daily"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has primary hypothyroidism based on elevated TSH and low free T4. Treatment should begin with a low dose of levothyroxine (25-50 mcg daily) in most patients, especially those who are young and healthy, to avoid precipitating cardiac arrhythmias or angina.",
+    "difficulty": "Basic"
+  },
+  {
+    "category": "Internal Medicine", 
+    "questionText": "A 28-year-old woman presents with a 3-week history of fever, night sweats, and a 10-pound weight loss. Physical examination reveals multiple painless lymph nodes in the neck and axilla, each measuring 2-3 cm. A chest X-ray shows mediastinal lymphadenopathy. What is the most likely diagnosis?",
+    "choices": [
+      "Hodgkin lymphoma",
+      "Non-Hodgkin lymphoma", 
+      "Tuberculosis",
+      "Sarcoidosis"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The combination of painless lymphadenopathy, B symptoms (fever, night sweats, weight loss), and mediastinal involvement in a young adult is classic for Hodgkin lymphoma. The bimodal age distribution and tendency for contiguous spread are characteristic features.",
+    "difficulty": "Intermediate"
+  }
+]

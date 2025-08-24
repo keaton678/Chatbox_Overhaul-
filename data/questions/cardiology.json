@@ -1,0 +1,28 @@
+[
+  {
+    "category": "Cardiology",
+    "questionText": "A 55-year-old man with a history of myocardial infarction 6 months ago presents with increasing shortness of breath and leg swelling. Echocardiogram shows an ejection fraction of 25%. Current medications include metoprolol, lisinopril, and aspirin. What medication should be added next?",
+    "choices": [
+      "Spironolactone",
+      "Furosemide",
+      "Digoxin",
+      "Amlodipine"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has heart failure with reduced ejection fraction (HFrEF). According to current guidelines, spironolactone (an aldosterone antagonist) should be added to ACE inhibitor and beta-blocker therapy as it has been shown to reduce mortality in HFrEF patients.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "category": "Cardiology",
+    "questionText": "A 22-year-old college athlete collapses during basketball practice. He is successfully resuscitated but remains unconscious. His family history is significant for sudden cardiac death in his father at age 30. What is the most likely underlying condition?",
+    "choices": [
+      "Hypertrophic cardiomyopathy",
+      "Arrhythmogenic right ventricular cardiomyopathy",
+      "Long QT syndrome",
+      "Brugada syndrome"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hypertrophic cardiomyopathy is the most common cause of sudden cardiac death in young athletes. The family history of sudden cardiac death and the presentation during strenuous exercise are highly suggestive of this condition.",
+    "difficulty": "Advanced"
+  }
+]
