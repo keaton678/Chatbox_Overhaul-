@@ -1,0 +1,41 @@
+[
+  {
+    "category": "Pulmonology",
+    "questionText": "A 68-year-old man with a 40-pack-year smoking history presents with progressive dyspnea over the past year. He has a chronic productive cough with white sputum. Physical examination reveals decreased breath sounds bilaterally and prolonged expiration. Spirometry shows FEV1/FVC ratio of 0.65 and FEV1 of 55% predicted. Chest X-ray shows hyperinflation. What is the most appropriate initial pharmacologic treatment?",
+    "choices": [
+      "Short-acting beta-2 agonist (albuterol)",
+      "Long-acting beta-2 agonist alone",
+      "Inhaled corticosteroid alone",
+      "Oral prednisone"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has COPD (chronic obstructive pulmonary disease) based on smoking history, symptoms, and spirometry showing airflow obstruction (FEV1/FVC < 0.70). According to GOLD guidelines, initial treatment for symptomatic COPD is a short-acting bronchodilator (SABA) like albuterol for symptom relief. Long-acting bronchodilators are added if symptoms persist.",
+    "difficulty": "Basic"
+  },
+  {
+    "category": "Pulmonology",
+    "questionText": "A 35-year-old woman presents to the emergency department with sudden onset of right-sided chest pain and shortness of breath that began 2 hours ago. She is on oral contraceptives and recently returned from a 12-hour flight from Australia. Vital signs: BP 110/70, HR 115, RR 28, O2 sat 89% on room air. ECG shows sinus tachycardia. What is the most appropriate initial diagnostic test?",
+    "choices": [
+      "D-dimer",
+      "CT pulmonary angiography",
+      "Ventilation-perfusion scan",
+      "Troponin"
+    ],
+    "correctAnswer": 1,
+    "explanation": "This patient has high clinical probability for pulmonary embolism (PE) based on risk factors (oral contraceptives, recent long flight), sudden onset pleuritic chest pain, tachycardia, tachypnea, and hypoxemia. In high-probability cases, CT pulmonary angiography (CTPA) is the most appropriate initial test. D-dimer is only useful in low-probability cases as it has poor specificity.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "category": "Pulmonology",
+    "questionText": "A 28-year-old man presents with recurrent episodes of wheezing, chest tightness, and cough that worsen at night and with exercise. He uses his albuterol inhaler 4-5 times per week. Spirometry shows FEV1 of 75% predicted with 15% improvement after bronchodilator. What is the most appropriate next step in management?",
+    "choices": [
+      "Continue albuterol as needed only",
+      "Add a low-dose inhaled corticosteroid",
+      "Add a long-acting beta agonist alone",
+      "Start oral theophylline"
+    ],
+    "correctAnswer": 1,
+    "explanation": "This patient has persistent asthma requiring step-up therapy. He uses his rescue inhaler more than twice weekly and has nocturnal symptoms, indicating inadequate control. According to asthma guidelines, the next step is to add a low-dose inhaled corticosteroid (ICS) as controller therapy. LABAs should not be used alone in asthma due to increased mortality risk.",
+    "difficulty": "Basic"
+  }
+]

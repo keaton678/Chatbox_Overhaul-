@@ -1,0 +1,41 @@
+[
+  {
+    "category": "Endocrinology",
+    "questionText": "A 38-year-old woman presents with palpitations, weight loss despite increased appetite, and heat intolerance for the past 2 months. On examination, she has a diffusely enlarged thyroid gland, lid lag, and a fine tremor. Laboratory tests show TSH < 0.01 mIU/L (normal: 0.4-4.0) and elevated free T4. TSH receptor antibodies are positive. What is the most appropriate initial treatment?",
+    "choices": [
+      "Methimazole and propranolol",
+      "Radioactive iodine therapy",
+      "Total thyroidectomy",
+      "Levothyroxine"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has Graves' disease (hyperthyroidism with positive TSH receptor antibodies and diffuse goiter). Initial treatment typically consists of an antithyroid drug (methimazole or PTU) to control hyperthyroidism, along with a beta-blocker (propranolol) for symptomatic relief of adrenergic symptoms. Definitive treatment with radioactive iodine or surgery can be considered later.",
+    "difficulty": "Basic"
+  },
+  {
+    "category": "Endocrinology",
+    "questionText": "A 52-year-old man with type 2 diabetes presents for routine follow-up. His current HbA1c is 8.5% on metformin 1000 mg twice daily. He has no contraindications to any medications. His BMI is 32 kg/m². He has no history of cardiovascular disease. According to current guidelines, what is the most appropriate next step in management?",
+    "choices": [
+      "Add a GLP-1 receptor agonist",
+      "Add insulin glargine",
+      "Increase metformin to 2500 mg daily",
+      "Add a sulfonylurea"
+    ],
+    "correctAnswer": 0,
+    "explanation": "For patients with type 2 diabetes inadequately controlled on metformin, current guidelines recommend adding a GLP-1 receptor agonist as preferred second-line therapy, especially in patients with obesity (BMI ≥ 30). GLP-1 agonists provide glycemic control with additional benefits of weight loss and low hypoglycemia risk.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "category": "Endocrinology",
+    "questionText": "A 25-year-old woman presents with amenorrhea for 6 months and milky nipple discharge. She denies pregnancy and is not taking any medications. Physical exam confirms galactorrhea. Laboratory tests show prolactin level of 150 ng/mL (normal: < 25). MRI shows a 8mm pituitary adenoma. What is the first-line treatment?",
+    "choices": [
+      "Cabergoline",
+      "Transsphenoidal surgery",
+      "Radiation therapy",
+      "Observation only"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has a prolactinoma (prolactin-secreting pituitary adenoma). Dopamine agonists like cabergoline or bromocriptine are first-line treatment for prolactinomas, regardless of size. They effectively reduce prolactin levels and tumor size in most patients. Surgery is reserved for patients who fail or cannot tolerate medical therapy.",
+    "difficulty": "Intermediate"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "category": "Gastroenterology",
+    "questionText": "A 45-year-old man presents with burning epigastric pain that improves with meals but worsens 2-3 hours after eating. He has been using NSAIDs regularly for chronic back pain. Upper endoscopy reveals a 1.5 cm duodenal ulcer. Rapid urease test is positive. What is the most appropriate treatment regimen?",
+    "choices": [
+      "Proton pump inhibitor, amoxicillin, clarithromycin for 14 days",
+      "Proton pump inhibitor alone for 8 weeks",
+      "H2 receptor antagonist and sucralfate",
+      "Bismuth subsalicylate and metronidazole"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has a duodenal ulcer with positive rapid urease test indicating Helicobacter pylori infection. The standard first-line triple therapy for H. pylori eradication consists of a proton pump inhibitor (PPI), amoxicillin, and clarithromycin for 14 days. Eradication of H. pylori is essential for ulcer healing and preventing recurrence.",
+    "difficulty": "Basic"
+  },
+  {
+    "category": "Gastroenterology",
+    "questionText": "A 32-year-old woman presents with chronic diarrhea, abdominal pain, and 10-pound weight loss over 3 months. She reports blood and mucus in her stools. Colonoscopy shows continuous inflammation from the rectum to the splenic flexure with loss of vascular pattern and friability. Biopsy shows crypt abscesses. What is the most likely diagnosis?",
+    "choices": [
+      "Crohn's disease",
+      "Ulcerative colitis",
+      "Ischemic colitis",
+      "Infectious colitis"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Ulcerative colitis is characterized by continuous mucosal inflammation starting from the rectum and extending proximally. Key features include bloody diarrhea, continuous inflammation (not skip lesions), crypt abscesses on biopsy, and involvement limited to the colon. This contrasts with Crohn's disease which shows skip lesions and can affect any part of the GI tract.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "category": "Gastroenterology",
+    "questionText": "A 55-year-old man with cirrhosis secondary to chronic hepatitis C presents with confusion and asterixis. His wife reports he has been increasingly forgetful over the past week. Laboratory tests show ammonia level of 110 μg/dL (normal: 15-45). What is the first-line treatment for this condition?",
+    "choices": [
+      "Lactulose",
+      "Neomycin",
+      "Rifaximin",
+      "Protein restriction"
+    ],
+    "correctAnswer": 0,
+    "explanation": "This patient has hepatic encephalopathy, a complication of cirrhosis. Lactulose is the first-line treatment. It works by acidifying the colon, converting ammonia to non-absorbable ammonium, and causing osmotic diarrhea to eliminate nitrogen-containing substances. Rifaximin can be added for recurrent episodes. Protein restriction is no longer recommended as it can worsen nutritional status.",
+    "difficulty": "Basic"
+  }
+]
