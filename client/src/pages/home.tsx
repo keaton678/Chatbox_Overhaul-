@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { apiRequest } from "@/lib/queryClient";
 import type { Question, ChatMessage } from "@shared/schema";
 
@@ -29,6 +31,9 @@ export default function Home() {
   const [score, setScore] = useState({ correct: 0, total: 0 });
   const [showTutorTasks, setShowTutorTasks] = useState(true);
   const [showHelpDialog, setShowHelpDialog] = useState(false);
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
+  const [streamedContent, setStreamedContent] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const queryClient = useQueryClient();
 
@@ -45,7 +50,7 @@ export default function Home() {
     enabled: !!currentQuestion && hasSubmittedAnswer,
   });
 
-  // Send chat message mutation
+  // Send chat message mutation with streaming effect
   const sendMessageMutation = useMutation<ChatResponse, Error, string>({
     mutationFn: async (content: string) => {
       const response = await apiRequest(
@@ -55,7 +60,27 @@ export default function Home() {
       );
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      // Start streaming effect for AI response
+      setStreamingMessageId(data.aiMessage.id);
+      setStreamedContent("");
+      
+      // Simulate streaming by gradually revealing the content
+      const fullContent = data.aiMessage.content;
+      let currentIndex = 0;
+      const chunkSize = 3; // Characters per frame
+      
+      const streamInterval = setInterval(() => {
+        if (currentIndex < fullContent.length) {
+          currentIndex = Math.min(currentIndex + chunkSize, fullContent.length);
+          setStreamedContent(fullContent.substring(0, currentIndex));
+        } else {
+          clearInterval(streamInterval);
+          setStreamingMessageId(null);
+          setStreamedContent("");
+        }
+      }, 10); // 10ms between chunks for smooth streaming
+      
       queryClient.invalidateQueries({
         queryKey: ["/api/questions", currentQuestion?.id, "messages"],
       });
@@ -77,6 +102,11 @@ export default function Home() {
       queryClient.setQueryData(["/api/questions", currentQuestion.id, "messages"], []);
     }
   }, [currentQuestion?.id]);
+  
+  // Auto-scroll to bottom when new messages appear
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [chatMessages, streamedContent]);
 
   const handleAnswerSelect = (answerIndex: number) => {
     if (!hasSubmittedAnswer) {
@@ -463,13 +493,33 @@ export default function Home() {
                       </div>
                     )}
                     <div
-                      className={`rounded-2xl p-4 shadow-sm max-w-sm ${
+                      className={`rounded-2xl p-4 shadow-sm ${
                         message.role === "user"
-                          ? "bg-medical-blue text-white rounded-tr-md"
-                          : "bg-white text-gray-900 rounded-tl-md"
+                          ? "bg-medical-blue text-white rounded-tr-md max-w-sm"
+                          : "bg-white text-gray-900 rounded-tl-md max-w-2xl"
                       }`}
                     >
-                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                      {message.role === "user" ? (
+                        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                      ) : (
+                        <div className="markdown-content prose prose-sm max-w-none">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                              table: ({node, ...props}) => (
+                                <div className="overflow-x-auto my-4">
+                                  <table className="min-w-full" {...props} />
+                                </div>
+                              ),
+                            }}
+                          >
+                            {streamingMessageId === message.id ? streamedContent : message.content}
+                          </ReactMarkdown>
+                          {streamingMessageId === message.id && (
+                            <span className="typing-cursor"></span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     {message.role === "user" && (
                       <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
@@ -493,6 +543,7 @@ export default function Home() {
                     </div>
                   </div>
                 )}
+                <div ref={messagesEndRef} />
               </>
             )}
           </div>

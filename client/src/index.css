@@ -179,3 +179,152 @@
     background-color: var(--medical-blue-dark);
   }
 }
+
+/* Markdown Styling for Chat Messages */
+.markdown-content {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.markdown-content h1 {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1rem !important;
+  color: #111827 !important;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.markdown-content h2 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 0.75rem !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.25rem;
+}
+
+.markdown-content h3 {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.5rem !important;
+  color: #374151 !important;
+}
+
+.markdown-content p {
+  margin-bottom: 0.75rem !important;
+  color: #4b5563 !important;
+}
+
+.markdown-content ul, .markdown-content ol {
+  margin-left: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.markdown-content li {
+  margin-bottom: 0.25rem !important;
+  color: #4b5563 !important;
+}
+
+.markdown-content strong {
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+}
+
+.markdown-content em {
+  font-style: italic !important;
+}
+
+.markdown-content code {
+  background-color: #f3f4f6 !important;
+  padding: 0.125rem 0.25rem !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.85em !important;
+  font-family: monospace !important;
+  color: #1f2937 !important;
+}
+
+.markdown-content pre {
+  background-color: #f9fafb !important;
+  padding: 1rem !important;
+  border-radius: 0.5rem !important;
+  overflow-x: auto !important;
+  margin-bottom: 0.75rem !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.markdown-content pre code {
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+/* Table Styling */
+.markdown-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 1rem 0 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.markdown-content thead {
+  background-color: #f9fafb !important;
+}
+
+.markdown-content th {
+  padding: 0.75rem !important;
+  text-align: left !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  border-bottom: 2px solid #e5e7eb !important;
+  background-color: #f9fafb !important;
+}
+
+.markdown-content td {
+  padding: 0.75rem !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  color: #4b5563 !important;
+}
+
+.markdown-content tbody tr:hover {
+  background-color: #f9fafb !important;
+}
+
+.markdown-content tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #3b82f6 !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  color: #6b7280 !important;
+  font-style: italic !important;
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.markdown-content hr {
+  margin: 1.5rem 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+/* Smooth typing animation for streaming text */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-cursor::after {
+  content: "▋";
+  animation: blink 1s infinite;
+  color: #3b82f6;
+}

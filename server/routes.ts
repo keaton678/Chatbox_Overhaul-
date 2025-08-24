@@ -63,21 +63,21 @@ Student chose: ${userChoice} | Correct: ${correctChoice} | ${isCorrect ? 'CORREC
 `;
 
     const taskPrompts: Record<string, string> = {
-      'auto-triage': basePrompt + "\nDiagnose why this question was missed. Categories: RECALL, REASONING, MISREAD, TESTMANSHIP, TIMING. Provide the cause and suggest the best next step.",
+      'auto-triage': basePrompt + "\nDiagnose why this question was missed. Categories: RECALL, REASONING, MISREAD, TESTMANSHIP, TIMING. Format your response with markdown:\n\n## Root Cause Analysis\nIdentify the primary reason for missing this question.\n\n## Suggested Next Step\nRecommend the most appropriate tutor task to address this issue.",
       
-      'breakdown': basePrompt + "\nExtract 3–6 key clues, map to pathophysiology, state the selection rule, then choose. Keep lines ≤20 words. Use sections: Signal, Path, Rule, Choice, Practice.",
+      'breakdown': basePrompt + "\nExtract key clues and map to pathophysiology. Format with markdown:\n\n## Key Signals\nList 3-6 critical clues from the stem.\n\n## Pathophysiology Mapping\nConnect clues to underlying mechanism.\n\n## Selection Rule\nState the decision rule.\n\n## Answer Choice\nExplain the correct choice.\n\n## Practice Point\nOne key takeaway.",
       
-      'distractor': basePrompt + "\nAnalyze why the wrong option looked tempting and the killer differentiator favoring the correct one. Include one micro-rule and one practice item. Use sections: Temptation Cues, Killer Differentiator, If X then Y, Practice.",
+      'distractor': basePrompt + "\nAnalyze wrong answer appeal. Format with markdown:\n\n## Temptation Cues\nWhy the wrong answer looked appealing.\n\n## Killer Differentiator\nThe critical distinction favoring the correct answer.\n\n## If-Then Rule\n**If:** [condition] → **Then:** [action]\n\n## Practice Question\nQuick application scenario.",
       
-      'gap-finder': basePrompt + "\nTeach the highest-yield missing concept in 5 bullets + 1 analogy + 2 mini-checks. Use sections: Micro-Lesson (5), Analogy, Mini-Checks (2).",
+      'gap-finder': basePrompt + "\nTeach the missing concept. Format with markdown:\n\n## Micro-Lesson\n- Point 1\n- Point 2\n- Point 3\n- Point 4\n- Point 5\n\n## Analogy\nRelatable comparison to solidify understanding.\n\n## Mini-Checks\n1. First check question\n2. Second check question",
       
-      'strategy': basePrompt + "\nPropose a reading order, clue priority, elimination rules, and a last-mile heuristic. Include one rapid practice Q. Use sections: Read Order, Clue Priority, Eliminate By, Last-Mile Heuristic, Practice.",
+      'strategy': basePrompt + "\nProvide test-taking strategy. Format with markdown:\n\n## Read Order\nOptimal sequence for processing the question.\n\n## Clue Priority\nRank importance of different clues.\n\n## Elimination Rules\nSystematic approach to rule out options.\n\n## Last-Mile Heuristic\nFinal decision-making approach.\n\n## Practice Application\nQuick scenario to apply strategy.",
       
-      'timing': basePrompt + "\nRecommend a target timebox, a mark-and-move rule, and a change-answer rule. Add a pacing drill. Use sections: Timebox, Mark & Move, Change Rule, Pacing Drill.",
+      'timing': basePrompt + "\nOptimize pacing strategy. Format with markdown:\n\n## Target Timebox\nRecommended time allocation.\n\n## Mark & Move Rule\nWhen to flag and continue.\n\n## Change Answer Rule\nWhen to trust vs. change your initial choice.\n\n## Pacing Drill\nExercise to improve timing.",
       
-      'pattern': basePrompt + "\nMake a 3-column table: Trigger clue | Pick This | Not That (why). Add 1 forced-choice micro-quiz. Use sections: Contrast Table, Micro-Quiz.",
+      'pattern': basePrompt + "\nCreate distinction table. Format with markdown:\n\n## Contrast Table\n\n| Trigger Clue | Pick This | Not That (Why) |\n|-------------|-----------|----------------|\n| Clue 1 | Option A | Option B (reason) |\n| Clue 2 | Option C | Option D (reason) |\n| Clue 3 | Option E | Option F (reason) |\n\n## Micro-Quiz\nQuick forced-choice question to reinforce pattern.",
       
-      'memory': basePrompt + "\nCreate 1 cloze card and 1 application card. Include a 5–7 word mnemonic. Use structured format for flashcards."
+      'memory': basePrompt + "\nCreate memory aids. Format with markdown:\n\n## Cloze Card\n**Front:** [Statement with _____ blank]  \n**Back:** [Answer]\n\n## Application Card\n**Front:** [Clinical scenario]  \n**Back:** [Key concept application]\n\n## Mnemonic\n**5-7 word memory device:** [Your mnemonic here]"
     };
 
     return taskPrompts[taskId] || basePrompt;
