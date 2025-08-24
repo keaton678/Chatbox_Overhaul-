@@ -5,7 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Stethoscope, Clock, ChevronLeft, ChevronRight, Send, Bot, User } from "lucide-react";
+import { Stethoscope, Clock, ChevronLeft, ChevronRight, Send, Bot, User, HelpCircle } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { apiRequest } from "@/lib/queryClient";
 import type { Question, ChatMessage } from "@shared/schema";
 
@@ -21,6 +28,7 @@ export default function Home() {
   const [chatInput, setChatInput] = useState("");
   const [score, setScore] = useState({ correct: 0, total: 0 });
   const [showTutorTasks, setShowTutorTasks] = useState(true);
+  const [showHelpDialog, setShowHelpDialog] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -141,7 +149,6 @@ export default function Home() {
   ];
 
   const handleTutorTaskSelect = (taskId: string) => {
-    console.log('Task selected:', taskId, 'selectedAnswer:', selectedAnswer);
     setShowTutorTasks(false);
     if (!sendMessageMutation.isPending && selectedAnswer !== null) {
       // Create a message that includes the task ID and context
@@ -361,16 +368,26 @@ export default function Home() {
         <div className="w-full lg:w-2/5 bg-gray-50 flex flex-col">
           {/* Chat Header */}
           <div className="bg-white p-6 border-b border-gray-200">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center">
-                <Bot className="text-white w-5 h-5" />
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-medical-blue to-medical-blue-light rounded-full flex items-center justify-center">
+                  <Bot className="text-white w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900">AI Tutor</h3>
+                  <p className="text-sm text-gray-600">
+                    {hasSubmittedAnswer ? "Active - Ask me anything!" : "Submit your answer first"}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900">AI Tutor</h3>
-                <p className="text-sm text-gray-600">
-                  {hasSubmittedAnswer ? "Active - Ask me anything!" : "Submit your answer first"}
-                </p>
-              </div>
+              <button
+                onClick={() => setShowHelpDialog(true)}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                data-testid="tutor-help-button"
+                aria-label="Help"
+              >
+                <HelpCircle className="w-5 h-5 text-gray-600" />
+              </button>
             </div>
           </div>
 
@@ -500,6 +517,59 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Help Dialog */}
+      <Dialog open={showHelpDialog} onOpenChange={setShowHelpDialog}>
+        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Tutor Task Guide</DialogTitle>
+            <DialogDescription>
+              Learn about each tutor task and how it can help you master medical concepts
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Auto‑Triage (Not sure where to start?)</h3>
+              <p className="text-sm text-gray-600">Quickly analyzes why you missed the question (recall, reasoning, misread, testmanship, or timing) and suggests the best tool to fix it.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Break It Down (step‑by‑step)</h3>
+              <p className="text-sm text-gray-600">Walks through the stem systematically: extracts key clues, maps them to pathophysiology, and explains how to choose the correct answer.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Distractor Dissection</h3>
+              <p className="text-sm text-gray-600">Shows why your wrong choice looked appealing, contrasts it with the correct answer, and teaches a simple "if X then Y" rule to avoid future traps.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Concept Gap Finder</h3>
+              <p className="text-sm text-gray-600">Identifies the single highest‑yield concept you're missing and patches it with a short micro‑lesson, an analogy, and quick checks.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Question Strategy Coach</h3>
+              <p className="text-sm text-gray-600">Helps you improve test‑taking skills: what order to read, how to weigh clues, which choices to eliminate, and the best "last‑mile" heuristic.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Timing & Confidence Calibrator</h3>
+              <p className="text-sm text-gray-600">Trains pacing and decision‑making: sets a timebox per question, defines when to mark & move, and guides when to trust or change your answer.</p>
+            </div>
+            
+            <div className="border-b pb-3">
+              <h3 className="font-semibold text-gray-900 mb-1">Pattern Splitter</h3>
+              <p className="text-sm text-gray-600">Separates commonly confused diagnoses or mechanisms with a compact contrast table. Includes one micro‑quiz to reinforce distinctions.</p>
+            </div>
+            
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">Memory Builder</h3>
+              <p className="text-sm text-gray-600">Turns a miss into durable recall aids: a cloze card, an application card, and a sticky mnemonic, with suggested spaced‑repetition intervals.</p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
