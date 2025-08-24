@@ -108,12 +108,12 @@ export default function Home() {
   const tutorTasks = [
     {
       id: "auto-triage",
-      label: "Auto‑Triage (Not sure where to start?)",
+      label: "Auto‑Triage",
       short: "Figure out why you missed it, then route to the best tool."
     },
     {
       id: "breakdown", 
-      label: "Break It Down (step‑by‑step)",
+      label: "Break It Down",
       short: "Extract clues → map mechanism → pick answer."
     },
     {
@@ -425,8 +425,7 @@ export default function Home() {
                             className="w-full text-left p-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg text-sm text-gray-800 transition-colors duration-200"
                             data-testid={`tutor-task-${task.id}`}
                           >
-                            <div className="font-medium text-gray-900 mb-1">{task.label}</div>
-                            <div className="text-xs text-gray-600">{task.short}</div>
+                            <div className="font-medium text-gray-900">{task.label}</div>
                           </button>
                         ))}
                       </div>
