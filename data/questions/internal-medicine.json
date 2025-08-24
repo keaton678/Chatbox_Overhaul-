@@ -1,83 +1,276 @@
-[
-  {
-    "category": "Internal Medicine",
-    "questionText": "A 38-year-old man presents to the emergency department with confusion and fever for 2 days. He returned from a business trip to Nigeria 5 days ago. His past medical history is notable only for seasonal allergies. He does not take any medications regularly, except for loratadine as needed. He reports using insect repellent but did not take any prophylactic medications. On examination, temperature is 39.5°C (103.1°F), heart rate 108/min, blood pressure 102/65 mmHg, respiratory rate 18/min, and O2 saturation 98% on room air. He appears obtunded. Scleral icterus is present. There is mild hepatosplenomegaly with no abdominal tenderness. There is no neck stiffness or focal neurologic deficit. Labs: hemoglobin 8.3 g/dL, platelets 46,000/μL, WBC 5,400/μL, total bilirubin 3.6 mg/dL, direct bilirubin 0.8 mg/dL, creatinine 2.1 mg/dL (baseline 1.0). Peripheral smear shows intraerythrocytic rings. Chest X-ray is unremarkable. Which of the following is the most likely serious complication he faces if not promptly treated?",
-    "choices": [
-      "Acute respiratory distress syndrome",
-      "Hepatic abscess formation",
-      "Hypovolemic shock from gastrointestinal bleeding",
-      "Splenic rupture",
-      "Cerebral edema"
-    ],
-    "correctAnswer": 4,
-    "explanation": "Cerebral edema is the feared complication in severe Plasmodium falciparum malaria with altered mental status (cerebral malaria), especially in non-immune adults. The combination of confusion, fever, hemolytic anemia, thrombocytopenia, hyperbilirubinemia, and renal dysfunction after travel to a malaria-endemic country strongly suggests cerebral malaria, which can rapidly progress to cerebral edema, herniation, and death if untreated.",
-    "difficulty": "Advanced"
+"system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "malaria (Plasmodium species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Complications",
+  "question": "A 38-year-old man presents to the emergency department with confusion and fever for 2 days. He returned from a business trip to Nigeria 5 days ago. His past medical history is notable only for seasonal allergies. He does not take any medications regularly, except for loratadine as needed. He reports using insect repellent but did not take any prophylactic medications. On examination, temperature is 39.5°C (103.1°F), heart rate 108/min, blood pressure 102/65 mmHg, respiratory rate 18/min, and O2 saturation 98% on room air. He appears obtunded. Scleral icterus is present. There is mild hepatosplenomegaly with no abdominal tenderness. There is no neck stiffness or focal neurologic deficit. Labs: hemoglobin 8.3 g/dL, platelets 46,000/μL, WBC 5,400/μL, total bilirubin 3.6 mg/dL, direct bilirubin 0.8 mg/dL, creatinine 2.1 mg/dL (baseline 1.0). Peripheral smear shows intraerythrocytic rings. Chest X-ray is unremarkable. Which of the following is the most likely serious complication he faces if not promptly treated?",
+  "choices": {
+    "A": "Acute respiratory distress syndrome",
+    "B": "Hepatic abscess formation",
+    "C": "Hypovolemic shock from gastrointestinal bleeding",
+    "D": "Splenic rupture",
+    "E": "Cerebral edema"
   },
-  {
-    "category": "Internal Medicine",
-    "questionText": "A 27-year-old woman presents to the emergency department with 2 days of fever, chills, and headache. She returned 9 days ago from a 3-week volunteer trip to rural Nigeria, where she reported mosquito exposure, but did not take any malaria prophylaxis. Her medical history is significant for sickle cell trait. She does not drink alcohol or use illicit drugs. On examination, temperature is 39.4°C (102.9°F), heart rate is 94, blood pressure is 116/74 mmHg, and she is alert and oriented. Exam reveals mild scleral icterus and hepatomegaly without splenomegaly. Labs: Hb 11.1 g/dL, platelets 110,000/mm³, total bilirubin 2.8 mg/dL (direct 0.4), AST 59 U/L, ALT 61 U/L, creatinine 0.8 mg/dL. Thick and thin peripheral blood smear reveals trophozoites within erythrocytes. Rapid diagnostic test for malaria is positive. She is admitted and started on atovaquone-proguanil. Which of the following factors best predicts her risk for developing severe complications from this infection?",
-    "choices": [
-      "Absence of splenomegaly",
-      "Duration between symptom onset and treatment",
-      "History of sickle cell trait",
-      "Level of hyperbilirubinemia on presentation",
-      "Travel to a region with chloroquine resistance"
-    ],
-    "correctAnswer": 1,
-    "explanation": "Delayed initiation of effective antimalarial therapy is the strongest predictor of severe complications and mortality in malaria, particularly with P. falciparum. Early treatment reduces risk of severe outcomes.",
-    "difficulty": "Intermediate"
+  "answer": "E",
+  "explanation": {
+    "A": "ARDS can occur with severe malaria but is less likely than cerebral complications in Plasmodium falciparum malaria presenting with altered mental status. He has no respiratory symptoms or hypoxemia on exam.",
+    "B": "Hepatic abscesses are primarily associated with Entamoeba histolytica infection and are not typical in malaria.",
+    "C": "Hypovolemic shock can occur in malaria, but there is no evidence of GI bleeding (no melena or hematemesis; stable Hgb implies non-acute drop).",
+    "D": "Splenic rupture is a known but rare complication, and usually presents with acute abdominal pain and shock; this patient lacks abdominal tenderness and is primarily showing CNS involvement.",
+    "E": "Cerebral edema is the feared complication in severe Plasmodium falciparum malaria with altered mental status (cerebral malaria), especially in non-immune adults. The combination of confusion, fever, hemolytic anemia, thrombocytopenia, hyperbilirubinemia, and renal dysfunction after travel to a malaria-endemic country strongly suggests cerebral malaria, which can rapidly progress to cerebral edema, herniation, and death if untreated."
   },
-  {
-    "category": "Internal Medicine",
-    "questionText": "A 69-year-old man presents to the emergency department with fever, chills, fatigue, and dark-colored urine for 4 days. He complains of headache and muscle aches. He lives in Massachusetts and recently returned from a 2-week trip to Martha's Vineyard, where he spent time gardening and hiking in wooded areas. Past medical history includes mild COPD and hypertension. He takes lisinopril, albuterol as needed, and low-dose aspirin. He does not smoke tobacco, drinks one glass of wine nightly, and has never traveled outside the United States. On exam, his temperature is 38.6°C (101.5°F), blood pressure is 130/86 mmHg, pulse is 98/min, and he has mild scleral icterus. Skin exam reveals no visible rashes or lesions. Labs: WBC 6,000/mm³, Hb 9.0 g/dL, platelets 70,000/mm³, total bilirubin 3.2 mg/dL, LDH 620 U/L, creatinine 1.3 mg/dL. Peripheral blood smear shows intraerythrocytic organisms arranged in pairs and tetrads. What is the most likely diagnosis?",
-    "choices": [
-      "Acute hepatitis B infection",
-      "Anaplasmosis",
-      "Babesiosis",
-      "Malaria",
-      "Rocky Mountain spotted fever"
-    ],
-    "correctAnswer": 2,
-    "explanation": "Babesiosis, transmitted by Ixodes ticks, presents with hemolytic anemia, thrombocytopenia, jaundice, and characteristic Maltese cross (tetrad) intraerythrocytic parasites on smear. Geography, exposure, and symptoms all fit.",
-    "difficulty": "Advanced"
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "malaria (Plasmodium species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Prognosis",
+  "question": "A 27-year-old woman presents to the emergency department with 2 days of fever, chills, and headache. She returned 9 days ago from a 3-week volunteer trip to rural Nigeria, where she reported mosquito exposure, but did not take any malaria prophylaxis. Her medical history is significant for sickle cell trait. She does not drink alcohol or use illicit drugs. On examination, temperature is 39.4°C (102.9°F), heart rate is 94, blood pressure is 116/74 mmHg, and she is alert and oriented. Exam reveals mild scleral icterus and hepatomegaly without splenomegaly. Labs: Hb 11.1 g/dL, platelets 110,000/mm³, total bilirubin 2.8 mg/dL (direct 0.4), AST 59 U/L, ALT 61 U/L, creatinine 0.8 mg/dL. Thick and thin peripheral blood smear reveals trophozoites within erythrocytes. Rapid diagnostic test for malaria is positive. She is admitted and started on atovaquone-proguanil. Which of the following factors best predicts her risk for developing severe complications from this infection?",
+  "choices": {
+    "A": "Absence of splenomegaly",
+    "B": "Duration between symptom onset and treatment",
+    "C": "History of sickle cell trait",
+    "D": "Level of hyperbilirubinemia on presentation",
+    "E": "Travel to a region with chloroquine resistance"
   },
-  {
-    "category": "Internal Medicine", 
-    "questionText": "A 45-year-old male presents to the emergency department with severe chest pain that began 2 hours ago. The pain is described as crushing, substernal, and radiating to the left arm. He has a history of hypertension and diabetes mellitus. His vital signs show blood pressure 160/90 mmHg, heart rate 110 bpm, and oxygen saturation 95% on room air. What is the most appropriate next step in management?",
-    "choices": [
-      "Order an immediate 12-lead ECG and obtain cardiac troponins",
-      "Administer sublingual nitroglycerin and reassess",
-      "Start oxygen therapy and obtain chest X-ray",
-      "Schedule an urgent stress test and echocardiogram"
-    ],
-    "correctAnswer": 0,
-    "explanation": "In a patient presenting with chest pain and risk factors for coronary artery disease, the immediate priority is to rule out acute myocardial infarction. A 12-lead ECG can quickly identify ST-elevation myocardial infarction (STEMI), and cardiac troponins will help confirm myocardial injury. Time is critical in acute MI management.",
-    "difficulty": "Intermediate"
+  "answer": "B",
+  "explanation": {
+    "A": "Absence or presence of splenomegaly does not independently predict prognosis, as splenic changes are common but not specific for risk of severe malaria complications.",
+    "B": "Delayed initiation of effective antimalarial therapy is the strongest predictor of severe complications and mortality in malaria, particularly with P. falciparum. Early treatment reduces risk of severe outcomes.",
+    "C": "Sickle cell trait confers partial protection against severe P. falciparum malaria due to impaired parasite growth in abnormal erythrocytes, but does not increase risk; it is actually relatively protective.",
+    "D": "Elevated bilirubin reflects hemolysis but does not independently predict poor prognosis compared to other variables like mental status or time to treatment.",
+    "E": "Chloroquine resistance determines choice of therapy, but does not independently predict immediate prognosis if appropriate therapy is administered promptly."
   },
-  {
-    "category": "Internal Medicine",
-    "questionText": "A 42-year-old woman presents with progressive fatigue, weight gain, constipation, and cold intolerance over the past 6 months. Physical examination reveals dry skin, delayed relaxation of deep tendon reflexes, and a mildly enlarged thyroid gland. Laboratory tests show TSH of 12.5 mIU/L (normal: 0.4-4.0) and free T4 of 0.6 ng/dL (normal: 0.9-1.7). What is the most appropriate initial treatment?",
-    "choices": [
-      "Levothyroxine",
-      "Methimazole",
-      "Propranolol",
-      "Radioactive iodine therapy"
-    ],
-    "correctAnswer": 0,
-    "explanation": "This patient has primary hypothyroidism, as evidenced by elevated TSH and low free T4. The standard treatment is levothyroxine replacement therapy. Methimazole and radioactive iodine are used for hyperthyroidism, while propranolol is used for symptomatic management of hyperthyroid symptoms.",
-    "difficulty": "Basic"
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Diagnosis",
+  "question": "A 69-year-old man presents to the emergency department with fever, chills, fatigue, and dark-colored urine for 4 days. He complains of headache and muscle aches. He lives in Massachusetts and recently returned from a 2-week trip to Martha's Vineyard, where he spent time gardening and hiking in wooded areas. Past medical history includes mild COPD and hypertension. He takes lisinopril, albuterol as needed, and low-dose aspirin. He does not smoke tobacco, drinks one glass of wine nightly, and has never traveled outside the United States. On exam, his temperature is 38.6°C (101.5°F), blood pressure is 130/86 mmHg, pulse is 98/min, and he has mild scleral icterus. Skin exam reveals no visible rashes or lesions. Labs: WBC 6,000/mm³, Hb 9.0 g/dL, platelets 70,000/mm³, total bilirubin 3.2 mg/dL, LDH 620 U/L, creatinine 1.3 mg/dL. Peripheral blood smear shows intraerythrocytic organisms arranged in pairs and tetrads. What is the most likely diagnosis?",
+  "choices": {
+    "A": "Acute hepatitis B infection",
+    "B": "Anaplasmosis",
+    "C": "Babesiosis",
+    "D": "Malaria",
+    "E": "Rocky Mountain spotted fever"
   },
-  {
-    "category": "Internal Medicine",
-    "questionText": "A 58-year-old man with a 30-pack-year smoking history presents with a 3-month history of cough, hemoptysis, and 15-pound weight loss. Chest X-ray shows a 4 cm mass in the right upper lobe with mediastinal lymphadenopathy. CT scan confirms the findings. What is the most appropriate next step?",
-    "choices": [
-      "Bronchoscopy with biopsy",
-      "Sputum cytology",
-      "PET scan",
-      "Immediate surgical resection"
-    ],
-    "correctAnswer": 0,
-    "explanation": "In a patient with high suspicion for lung cancer based on clinical presentation and imaging, tissue diagnosis is essential before planning treatment. Bronchoscopy with biopsy is the most appropriate next step to obtain tissue for histopathological confirmation and molecular testing to guide treatment decisions.",
-    "difficulty": "Intermediate"
-  }
-]
+  "answer": "C",
+  "explanation": {
+    "A": "Incorrect. Hepatitis B can cause fever, jaundice, and elevated liver enzymes but does not cause intraerythrocytic organisms, anemia, or thrombocytopenia in this pattern.",
+    "B": "Incorrect. Anaplasmosis (also tick-borne in the Northeast) may cause fever and cytopenias, but blood smear shows intracellular morulae in granulocytes, not intraerythrocytic tetrads.",
+    "C": "Correct. Babesiosis, transmitted by Ixodes ticks, presents with hemolytic anemia, thrombocytopenia, jaundice, and characteristic Maltese cross (tetrad) intraerythrocytic parasites on smear. Geography, exposure, and symptoms all fit.",
+    "D": "Incorrect. Malaria can present similarly but is rare in the US and would require travel to endemic regions; the tetrad formation is not seen on malaria smear.",
+    "E": "Incorrect. RMSF may cause fever, cytopenias, and jaundice but usually is associated with a rash and does not show parasites on peripheral smear."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Management",
+  "question": "A 69-year-old man presents to the emergency department in August with 4 days of fever, fatigue, muscle aches, and dark urine. He lives in rural Connecticut, is retired, and recently helped clear brush from his backyard. His past medical history is notable for hypertension, hyperlipidemia, and well-controlled type 2 diabetes. He takes lisinopril and atorvastatin. He recalls several mosquito bites during gardening, but does not recall a rash. On exam, temperature is 38.9°C (102°F), pulse 96/min, BP 122/68 mm Hg, and oxygen saturation is 97% on room air. He is mildly icteric. Laboratory data show: hemoglobin 9.2 g/dL; haptoglobin undetectable; total bilirubin 4.2 mg/dL; indirect bilirubin 3.8 mg/dL; platelets 54,000/mm³; creatinine 2.1 mg/dL (baseline 1.0 mg/dL); and peripheral blood smear shows intraerythrocytic ring forms and occasional tetrads (Maltese cross). Chest x-ray and urinalysis are unremarkable. What is the most appropriate next step in management?\n",
+  "choices": {
+    "A": "Atovaquone + azithromycin",
+    "B": "Ceftriaxone + doxycycline",
+    "C": "IV artesunate",
+    "D": "No treatment, supportive care only",
+    "E": "Quinine + clindamycin + consider exchange transfusion"
+  },
+  "answer": "E",
+  "explanation": {
+    "A": "Atovaquone + azithromycin is first-line treatment for mild to moderate babesiosis in immunocompetent adults. However, this patient has severe disease (age >50, hemolytic anemia, thrombocytopenia, renal dysfunction), so more aggressive therapy is required.",
+    "B": "Ceftriaxone + doxycycline is appropriate for Lyme disease and other tick-borne diseases such as anaplasmosis, but not for severe babesiosis.",
+    "C": "IV artesunate is used for severe falciparum malaria, which may appear similar on blood smear, but the geographic history (northeastern US) and Maltese cross forms point to babesiosis.",
+    "D": "No treatment/supportive care is incorrect because severe babesiosis has high morbidity and mortality, and immunocompromised or elderly patients require prompt therapy.",
+    "E": "Quinine + clindamycin is indicated for severe babesiosis (age >50, significant anemia, organ dysfunction). Exchange transfusion is indicated for those with high parasitemia or organ compromise, as in this patient."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Mechanism",
+  "question": "A 56-year-old man presents to the emergency department with 5 days of fever, fatigue, dark urine, and sweats. He just returned from a summer hiking trip in rural Connecticut. His past medical history includes well-controlled hypertension (lisinopril) and type 2 diabetes (metformin). He does not use tobacco or illicit drugs and drinks 1-2 beers/week. Three weeks ago, he was treated for a left foot fungal infection with terbinafine. Vital signs: T 38.9°C, BP 122/74 mmHg, HR 110/min, RR 16/min, O2 sat 98%. Physical exam shows mild scleral icterus and hepatosplenomegaly but no skin rash. Laboratory results: Hgb 9.8 g/dL, WBC 6,500/μL, platelets 92,000/μL, total bilirubin 3.1 mg/dL, LDH elevated, haptoglobin decreased, AST/ALT mildly elevated. Blood smear shows intraerythrocytic ring forms and 'Maltese cross' tetrads. Which of the following best explains the pathogenesis of this patient's anemia?",
+  "choices": {
+    "A": "Autoimmune antibody-mediated hemolysis",
+    "B": "Complement-mediated destruction of erythrocytes",
+    "C": "Direct parasitic lysis of erythrocytes",
+    "D": "Iron sequestration by activated macrophages",
+    "E": "Suppression of erythroid precursors by infection"
+  },
+  "answer": "C",
+  "explanation": {
+    "A": "Autoimmune hemolytic anemia is typically associated with warm or cold antibodies and not with Babesia infection. There are no signs of spherocytes or a history suggestive of autoimmune disease.",
+    "B": "Complement-mediated hemolysis is characteristic of disorders such as paroxysmal nocturnal hemoglobinuria, not babesiosis.",
+    "C": "Babesia species infect red blood cells and directly cause their lysis during replication, leading to intravascular hemolysis. This explains the hemolytic anemia, elevated LDH, indirect hyperbilirubinemia, and decreased haptoglobin.",
+    "D": "Iron sequestration is a mechanism in anemia of chronic disease, not typically associated with acute babesiosis.",
+    "E": "Suppression of erythroid precursors is seen in conditions like parvovirus B19 or bone marrow infiltration, not with Babesia, which primarily affects mature erythrocytes."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Risk factor/epidemiology",
+  "question": "A 57-year-old man presents to the clinic in late September with several days of intermittent fevers, chills, malaise, and dark urine. He also reports generalized myalgias and fatigue. He lives in Nantucket, Massachusetts, and recently spent a weekend hiking in wooded areas. He denies recent international travel, consumption of undercooked meats, or contact with sick individuals. Past medical history is notable for well-controlled type 2 diabetes and splenectomy at age 40 due to traumatic laceration. On examination, his temperature is 38.2°C (100.8°F), pulse is 96/min, and blood pressure is 124/76 mmHg. He appears tired but is alert and oriented. There is mild scleral icterus, and petechiae are noted on his lower extremities. Laboratory studies reveal hemoglobin 9.3 g/dL, platelets 68,000/mm3, reticulocyte count 6.0%, indirect bilirubin 3.1 mg/dL, AST/ALT mildly elevated, and a peripheral blood smear is pending. Which factor most increases this patient's risk of developing severe disease from his likely infection?",
+  "choices": {
+    "A": "History of splenectomy",
+    "B": "Residence in New England",
+    "C": "Older age",
+    "D": "Poor glycemic control",
+    "E": "Exposure to wooded areas"
+  },
+  "answer": "A",
+  "explanation": {
+    "A": "Correct. The absence of a spleen (asplenia) is the strongest risk factor for severe babesiosis, as the spleen is critical for clearing intraerythrocytic parasites such as Babesia. This patient, with hemolytic anemia, thrombocytopenia, and risk exposure, is most likely to have babesiosis and is at increased risk for life-threatening infection and complications due to his splenectomy.",
+    "B": "Incorrect. While residence in endemic areas such as New England increases the baseline risk of acquiring Babesia, it does not specifically increase the severity of disease once infected.",
+    "C": "Incorrect. Older age is a risk factor for more severe outcomes in many infections, including Babesia, but asplenia is stronger and more specific for severe babesiosis.",
+    "D": "Incorrect. Although diabetes can increase infection risk generally, and poor control would further do so, the patient's diabetes is well controlled and is not as strong a risk factor for severe babesiosis as asplenia.",
+    "E": "Incorrect. Exposure to wooded areas is a key epidemiologic risk for acquiring babesiosis (tick exposure), but it does not increase the severity once infection occurs."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Complications",
+  "question": "A 67-year-old man presents to the emergency department with 4 days of fever, chills, dark urine, and progressive shortness of breath. He spent the last two weeks at his vacation home on Martha's Vineyard. Past medical history includes type 2 diabetes, chronic lymphocytic leukemia (CLL), and hypertension; medications include metformin, lisinopril, and intermittent rituximab for CLL. He does not smoke or drink alcohol. Exam reveals scleral icterus, mild hepatosplenomegaly, and petechiae on his lower extremities. Vitals: T 38.6°C, HR 110, BP 108/57 mmHg, RR 22, SpO2 94%. Laboratory studies: hemoglobin 8.3 g/dL, platelets 45,000/μL, creatinine 2.1 mg/dL (baseline 1.0), indirect bilirubin 4.2 mg/dL, AST 110 U/L, ALT 84 U/L, LDH 850 U/L, haptoglobin undetectable, peripheral smear shows intraerythrocytic ring forms and occasional tetrads. Chest X-ray is unremarkable. Which of the following is the most likely life-threatening complication this patient is at greatest risk for?",
+  "choices": {
+    "A": "Acute respiratory distress syndrome (ARDS)",
+    "B": "Disseminated intravascular coagulation (DIC)",
+    "C": "Fulminant hepatic failure",
+    "D": "Massive splenic rupture",
+    "E": "Septic shock and multi-organ failure"
+  },
+  "answer": "E",
+  "explanation": {
+    "A": "Although ARDS can occur in severe babesiosis (especially in immunocompromised patients), the vignette does not provide evidence of hypoxemia, bilateral pulmonary infiltrates, or worsening respiratory compromise. His SpO2 is mildly decreased but not severely impaired, and chest X-ray is unremarkable.",
+    "B": "DIC can complicate severe infections, but the labs do not mention coagulopathy (PT, aPTT, D-dimer, fibrinogen) or overt clinical evidence like extensive bleeding or microthrombi. Thrombocytopenia alone is not sufficient to diagnose DIC here.",
+    "C": "Fulminant hepatic failure is rare in babesiosis; while the patient has mild transaminitis and indirect hyperbilirubinemia (from hemolysis), there is no evidence of hepatic encephalopathy or synthetic dysfunction (e.g., coagulopathy, hypoglycemia).",
+    "D": "Massive splenic rupture is a rare but well-known complication of babesiosis, usually presenting with sudden severe abdominal pain and hemodynamic collapse. This patient has only mild splenomegaly and does not describe abdominal pain or acute hypotension. It is not the most likely or imminent threat.",
+    "E": "Septic shock and multi-organ failure is the leading life-threatening complication in severe babesiosis, especially in older, asplenic, or immunocompromised patients (such as this patient with CLL and rituximab exposure). He has evidence of shock (hypotension, tachycardia), significant hemolysis, thrombocytopenia, acute renal dysfunction, and hepatic involvement: all signifying high-severity disease at risk for rapid deterioration into multi-organ failure."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "babesiosis (Babesia species)",
+  "category": "Infectious and immunologic",
+  "subcategory": "Infectious disorders",
+  "question_type": "Prognosis",
+  "question": "A 69-year-old man presents to the emergency department in late July with 4 days of fever, malaise, fatigue, myalgia, and dark urine. He recently returned from a 2-week hiking trip in rural Connecticut, where he recalls multiple mosquito and tick bites but did not develop any rash. His medical history is notable for hypertension, hypothyroidism, and prior splenectomy following a car accident 12 years ago. He takes levothyroxine and lisinopril. He does not smoke or drink alcohol. On exam, his temperature is 38.5°C (101.3°F), BP is 128/78 mmHg, HR is 102/min, and he appears pale; no rash is seen. Cardiopulmonary exam is unremarkable. There is mild scleral icterus. Laboratory studies show: Hgb 8.2 g/dL, WBC 7,900/mm³, platelets 58,000/mm³, total bilirubin 4.0 mg/dL (direct 0.6 mg/dL), LDH 520 U/L, creatinine 1.1 mg/dL (baseline 1.0), reticulocyte count elevated, and peripheral smear shows intraerythrocytic ring forms, some appearing in tetrads (Maltese cross). Urinalysis is positive for hemoglobin. He is admitted for treatment. \n\nWhich of the following factors most strongly predicts a poor outcome in this patient's illness?",
+  "choices": {
+    "A": "Absence of rash at presentation",
+    "B": "History of prior hiking in an endemic area",
+    "C": "Prior splenectomy",
+    "D": "Mildly elevated serum creatinine",
+    "E": "Presence of scleral icterus"
+  },
+  "answer": "C",
+  "explanation": {
+    "A": "Absence of rash is not a prognostic factor and Babesia infection seldom causes rash; this detail helps distinguish from other tick-borne diseases but doesn't impact prognosis.",
+    "B": "Exposure in an endemic area is necessary for acquisition but does not directly predict severity or poor outcomes.",
+    "C": "Asplenia is the strongest predictor of severe, potentially fatal babesiosis; the spleen plays a key role in clearing intraerythrocytic parasites and asplenic patients rapidly develop high-grade parasitemia and complications.",
+    "D": "Mild creatinine elevation can result from hemolysis but is not as important for prognosis in babesiosis as underlying immune status; advanced renal failure would be more significant.",
+    "E": "Scleral icterus reflects hemolysis (a feature of the illness) but is common and not independently prognostic for outcome."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "lymphadenitis (viral, bacterial, fungal, parasitic)",
+  "category": "Infectious and immunologic",
+  "subcategory": "primary infections of lymphoid tissue",
+  "question_type": "Diagnosis",
+  "question": "A 16-year-old male presents to the clinic with a 7-day history of sore throat and fatigue. He notes that over the past 3 days, he has developed tenderness and swelling on the left side of his neck. He denies cough, shortness of breath, or skin rashes. His past medical history is unremarkable, but he recently helped his neighbor move several outdoor potted plants. He takes no medications. He denies recent sexual activity, IV drug use, or travel. On examination, temperature is 38.1°C (100.6°F), pulse 88/min, and blood pressure 110/66 mmHg. There is moderate, tender left anterior cervical lymphadenopathy with overlying erythema; the node is fluctuant to palpation. There are small, shallow ulcers on the posterior oropharynx without coating. No hepatosplenomegaly or skin lesions are present. Laboratory studies show WBC 15,500/μL (85% neutrophils), mild transaminitis, negative heterophile antibody (Monospot) test, and negative rapid strep. Which of the following is the most likely etiological agent?",
+  "choices": {
+    "A": "Epstein–Barr virus",
+    "B": "Group A Streptococcus (Streptococcus pyogenes)",
+    "C": "Staphylococcus aureus",
+    "D": "Toxoplasma gondii",
+    "E": "Yersinia pestis"
+  },
+  "answer": "C",
+  "explanation": {
+    "A": "Epstein–Barr virus (EBV) typically causes bilateral, non-tender posterior cervical lymphadenopathy and splenomegaly, not a single fluctuant, erythematous node. The negative Monospot test and neutrophilic predominance in the WBC also make EBV less likely.",
+    "B": "Group A Streptococcus usually presents with pharyngitis and bilateral lymphadenopathy. Fluctuant, tender lymphadenitis with erythema is more characteristic of a pyogenic abscess, and rapid strep is negative.",
+    "C": "Staphylococcus aureus is the most common cause of acute, unilateral, suppurative cervical lymphadenitis in adolescents. The fluctuant, erythematous, tender lymph node, along with neutrophilia, suggests a bacterial etiology rather than viral, parasitic, or fungal.",
+    "D": "Toxoplasma gondii causes subacute, non-suppurative lymphadenopathy that is classically non-tender and generalized; exposure to outdoor soil is a risk, but the acute suppurative finding is not typical.",
+    "E": "Yersinia pestis can cause buboes (suppurative lymphadenitis) but is extremely rare, and the patient has no risk factors (e.g., fleas, rodents, endemic area); presentation would often be more toxic with systemic symptoms."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "lymphadenitis (viral, bacterial, fungal, parasitic)",
+  "category": "Infectious and immunologic",
+  "subcategory": "primary infections of lymphoid tissue",
+  "question_type": "Management",
+  "question": "A 14-year-old boy is brought to the office by his mother because of swelling in the right side of his neck for 3 days. He reports low-grade fever, mild sore throat, and some fatigue but is otherwise well. He has no cough, rhinorrhea, or weight loss. His immunizations are up to date. History is negative for recent travel, animal exposure, or insect bites. He plays soccer and recently started using a communal gym bag with other teammates. No significant past medical history. On exam, temperature is 38.2°C (100.8°F), pulse 90/min, and BP 110/66 mmHg. There is a 3-cm tender, erythematous, and fluctuant lymph node in the right anterior cervical chain. Surrounding skin is mildly warm but has no overlying ulcer. Oropharynx is without exudate, and lungs are clear. Several faint scratches are visible on the right forearm. Laboratory studies: WBC 15,800/mm3 (neutrophil predominant), ESR 40 mm/hr. Rapid streptococcal antigen and monospot test are negative. What is the next best step in management?",
+  "choices": {
+    "A": "Empiric oral amoxicillin-clavulanate",
+    "B": "Empiric oral clindamycin",
+    "C": "Needle aspiration and culture of the node",
+    "D": "Observation and follow-up in 1 week",
+    "E": "Serologic testing for Bartonella henselae"
+  },
+  "answer": "C",
+  "explanation": {
+    "A": "Amoxicillin-clavulanate covers common oropharyngeal bacteria but is not ideal alone for MRSA; the fluctuant, erythematous lymph node suggests abscess requiring drainage rather than oral antibiotics alone.",
+    "B": "Clindamycin is reasonable for empiric bacterial lymphadenitis, especially for MRSA coverage, but the presence of a fluctuant node necessitates drainage rather than antibiotics alone.",
+    "C": "Needle aspiration and culture are indicated for fluctuant (suppurative) lymphadenitis, which likely represents an abscess; this establishes the diagnosis, relieves symptoms, and guides further therapy.",
+    "D": "Observation is not appropriate for a fluctuant, tender node indicating abscess; delayed intervention increases the risk of complications.",
+    "E": "Cat-scratch disease due to Bartonella is considered with scratch marks and subacute/chronic nodes, but with acute high fever, severe tenderness, and suppuration, bacterial abscess is most likely and requires intervention first."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "lymphadenitis (viral, bacterial, fungal, parasitic)",
+  "category": "Infectious and immunologic",
+  "subcategory": "primary infections of lymphoid tissue",
+  "question_type": "Mechanism",
+  "question": "A 29-year-old man presents to his primary care clinic with 5 days of left-sided neck swelling, fever, and malaise. He reports having mild fatigue for a week and sore throat that resolved without intervention. He has no significant medical history. He works as a landscaper and recently adopted a kitten. He denies tobacco, alcohol, or drug use. On examination, temperature is 38.3°C (100.9°F), pulse 92/min, BP 118/74 mmHg. There is a 2.5-cm tender, mobile, erythematous lymph node in the left anterior cervical chain. No oropharyngeal lesions, conjunctival injection, hepatosplenomegaly, or rash are present. Laboratory studies reveal WBC 10,300/mm³ (60% neutrophils, 30% lymphocytes, 7% monocytes, 3% eosinophils), normal creatinine and LFTs. Rapid strep test and monospot are negative. Which of the following best explains the mechanism of this patient's lymphadenitis?",
+  "choices": {
+    "A": "Granulomatous inflammation caused by intracellular yeast proliferation",
+    "B": "Proliferation of neoplastic B-cells forming Reed-Sternberg cells",
+    "C": "Suppurative necrosis due to infection with Gram-negative coccobacilli",
+    "D": "Lymphoid hyperplasia driven by polyclonal T-cell activation",
+    "E": "Diffuse monocyte infiltration secondary to parasitic egg deposition"
+  },
+  "answer": "C",
+  "explanation": {
+    "A": "Granulomatous inflammation with intracellular yeast (e.g., Histoplasma) typically causes chronic, non-tender, firm lymphadenopathy with constitutional symptoms, generally not acute, tender lymphadenitis as seen here.",
+    "B": "Reed-Sternberg cells are diagnostic of Hodgkin lymphoma, not an acute infectious process. The clinical course here is too rapid for lymphoma and consistent with infection.",
+    "C": "This patient with acute, tender, erythematous, and suppurative lymphadenitis following exposure to a kitten most likely has cat-scratch disease (Bartonella henselae, a Gram-negative coccobacillus). Bartonella causes suppurative necrosis within lymph nodes.",
+    "D": "Polyclonal T-cell activation is seen in viral causes (e.g., EBV/CMV mononucleosis), usually with hepatosplenomegaly and generalized lymphadenopathy; this presentation is localized and suppurative.",
+    "E": "Parasitic egg deposition with monocyte infiltration (e.g., schistosomiasis) causes chronic lymphatic disease, not acute, localized, tender lymphadenitis following cat exposure."
+  },
+  "system": "Blood & Lymphoreticular System"
+},
+{
+  "topic": "lymphadenitis (viral, bacterial, fungal, parasitic)",
+  "category": "Infectious and immunologic",
+  "subcategory": "primary infections of lymphoid tissue",
+  "question_type": "Risk factor/epidemiology",
+  "question": "A 29-year-old man comes to the clinic for evaluation of a painful, swollen mass in his right axilla for 4 days, associated with fever and malaise. He works as a dog groomer and denies recent travel. He reports an abrasion on his right forearm from three days ago that he cleaned with soap and water. His past medical history is unremarkable; he takes no medications and does not smoke, drink, or use drugs. On exam, temperature is 38.1°C (100.6°F), pulse is 87/min, and blood pressure is 122/76 mmHg. There is a 3-cm tender, fluctuant right axillary lymph node with overlying erythema; the surrounding skin is warm and indurated. No other lymphadenopathy is present. Laboratory studies show WBC 14,700/mm³. Which of the following is the most significant risk factor for the presumed causative organism in his lymphadenitis?",
+  "choices": {
+    "A": "Contact with domesticated felines",
+    "B": "Direct inoculation via skin trauma",
+    "C": "Human immunodeficiency virus (HIV) infection",
+    "D": "Recent swimming in freshwater lakes",
+    "E": "Travel to endemic regions (Southeast Asia)"
+  },
+  "answer": "B",
+  "explanation": {
+    "A": "Contact with cats is a major risk factor for Bartonella henselae (cat scratch disease), but this patient has occupational exposure to dogs, not cats, and his presentation (rapid-onset, tender, fluctuant lymphadenitis) is more typical of acute bacterial lymphadenitis (e.g., Staphylococcus aureus).",
+    "B": "Direct inoculation via skin trauma is the major risk factor for bacterial lymphadenitis due to organisms like Staph aureus and Streptococcus pyogenes, especially with an associated skin break and rapid-onset, localized symptoms.",
+    "C": "Immunosuppression (e.g., HIV) increases risk for atypical and opportunistic infections (e.g., MAC, fungal causes), but this patient is immunocompetent and has no suggestive history or exam findings.",
+    "D": "Exposure to freshwater can predispose to organisms like Mycobacterium marinum, which generally causes a chronic nodular lymphadenitis rather than an acute, tender, fluctuant node.",
+    "E": "Travel to endemic regions can increase risk for pathogens like Mycobacterium tuberculosis or certain fungi, but the time course and setting (no travel, acute presentation, dog hair abrasion) argue against these etiologies."
+  },
