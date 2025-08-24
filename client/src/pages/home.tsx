@@ -141,11 +141,12 @@ export default function Home() {
   ];
 
   const handleTutorTaskSelect = (taskId: string) => {
+    console.log('Task selected:', taskId, 'selectedAnswer:', selectedAnswer);
     setShowTutorTasks(false);
-    if (!sendMessageMutation.isPending) {
+    if (!sendMessageMutation.isPending && selectedAnswer !== null) {
       // Create a message that includes the task ID and context
       const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-      const userChoice = String.fromCharCode(65 + (selectedAnswer || 0));
+      const userChoice = String.fromCharCode(65 + selectedAnswer);
       const correctChoice = String.fromCharCode(65 + currentQuestion.correctAnswer);
       
       const taskMessage = {
